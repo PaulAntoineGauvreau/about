@@ -1,69 +1,81 @@
 ---
 import Button from '../components/Button.astro';
 import PagLogo from '../components/PagLogo.astro';
-import { profile } from '../data/profile';
+import type { Locale } from '../data/locales';
+import { profile, profileEn } from '../data/profile';
 import '../styles/global.css';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  locale?: Locale;
+  alternatePath?: string;
 }
 
 const {
   title,
   description,
   canonicalPath = Astro.url.pathname,
+  locale = 'fr',
+  alternatePath,
 } = Astro.props;
+const isEnglish = locale === 'en';
+const localizedProfile = isEnglish ? profileEn : profile;
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? Astro.url.origin).href;
+const alternateUrl = alternatePath
+  ? new URL(alternatePath, Astro.site ?? Astro.url.origin).href
+  : undefined;
 const ogImageUrl = new URL('/og-cover.png', Astro.site ?? Astro.url.origin).href;
 const currentPath = Astro.url.pathname;
+const isCvPath = currentPath.startsWith('/cv') || currentPath.startsWith('/en/cv');
+const homePath = isEnglish ? '/en/' : '/';
+const projectsId = isEnglish ? 'projects' : 'projets';
+const musicId = isEnglish ? 'music' : 'musique';
+const cvPath = isEnglish ? '/en/cv/' : '/cv/';
 const primaryNavLinkClass = 'relative hidden min-h-11 items-center justify-center rounded-2 border border-transparent px-4 pt-1 pb-0 leading-100 no-underline after:absolute after:right-4 after:bottom-2 after:left-4 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-project after:ease-expo-out hover:after:origin-left hover:after:scale-x-100 focus-visible:after:origin-left focus-visible:after:scale-x-100 bp:inline-flex';
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: profile.name,
-  url: profile.website,
-  email: `mailto:${profile.email}`,
-  telephone: profile.phoneHref,
-  jobTitle: profile.role,
+  name: localizedProfile.name,
+  url: localizedProfile.website,
+  email: `mailto:${localizedProfile.email}`,
+  telephone: localizedProfile.phoneHref,
+  jobTitle: localizedProfile.role,
   homeLocation: {
     '@type': 'Place',
-    name: `${profile.location}, Québec, Canada`,
+    name: isEnglish ? 'Montreal, Quebec, Canada' : `${profile.location}, Québec, Canada`,
   },
-  knowsAbout: [
-    'Développement front-end',
-    'Design web',
-    'Accessibilité web',
-    'WordPress',
-    'Shopify',
-    'Craft CMS',
-  ],
+  knowsAbout: isEnglish
+    ? ['Front-end development', 'Web design', 'Web accessibility', 'WordPress', 'Shopify', 'Craft CMS']
+    : ['Développement front-end', 'Design web', 'Accessibilité web', 'WordPress', 'Shopify', 'Craft CMS'],
 };
 ---
 
 <!doctype html>
-<html lang="fr" class="scroll-smooth scroll-pt-24 overflow-x-clip bg-foreground motion-reduce:scroll-auto">
+<html lang={locale} class="scroll-smooth scroll-pt-24 overflow-x-clip bg-foreground motion-reduce:scroll-auto">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="author" content={profile.name} />
+    <meta name="author" content={localizedProfile.name} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ff5a3d" />
     <link rel="canonical" href={canonicalUrl} />
+    {alternateUrl && <link rel="alternate" hreflang={isEnglish ? 'fr-CA' : 'en-CA'} href={alternateUrl} />}
+    <link rel="alternate" hreflang={isEnglish ? 'en-CA' : 'fr-CA'} href={canonicalUrl} />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
     <link rel="apple-touch-icon" href="/favicon.png" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:locale" content={isEnglish ? 'en_CA' : 'fr_CA'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Paul-Antoine Gauvreau, développeur front-end à Montréal" />
+    <meta property="og:image:alt" content={isEnglish ? 'Paul-Antoine Gauvreau, front-end developer in Montreal' : 'Paul-Antoine Gauvreau, développeur front-end à Montréal'} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -75,37 +87,37 @@ const personSchema = {
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class="m-0 min-w-80 overflow-x-clip bg-background font-sans text-fluid-body text-foreground">
-    <a class="fixed top-gutter left-gutter z-100 -translate-y-[200%] rounded-2 bg-surface px-4 py-3 font-mono text-fluid-caption font-bold uppercase text-foreground focus:translate-y-0" href="#contenu" data-skip-link>Aller au contenu</a>
+    <a class="fixed top-gutter left-gutter z-100 -translate-y-[200%] rounded-2 bg-surface px-4 py-3 font-mono text-fluid-caption font-bold uppercase text-foreground focus:translate-y-0" href="#contenu" data-skip-link>{isEnglish ? 'Skip to content' : 'Aller au contenu'}</a>
 
     <header class="absolute top-header-offset right-gutter left-gutter z-20 flex flex-col items-start gap-2 text-foreground bp:right-auto" data-site-header>
       <div class="flex w-full items-center justify-between gap-3 rounded-shell bg-surface p-2 [--pag-hero-delay:350ms] bp:w-auto" data-hero-appear>
-        <a class="inline-flex h-11 w-brand-slot flex-none items-center justify-center rounded-2 bg-foreground px-4 font-sans text-fluid-body font-black leading-100 tracking-[var(--pag-tracking-brand)] text-surface no-underline" href="/" aria-label="PAG, accueil de Paul-Antoine Gauvreau">
+        <a class="inline-flex h-11 w-brand-slot flex-none items-center justify-center rounded-2 bg-foreground px-4 font-sans text-fluid-body font-black leading-100 tracking-[var(--pag-tracking-brand)] text-surface no-underline" href={homePath} aria-label={isEnglish ? 'PAG, Paul-Antoine Gauvreau home page' : 'PAG, accueil de Paul-Antoine Gauvreau'}>
           <PagLogo class="h-[1em] w-auto" />
         </a>
-        <nav class="flex min-w-0 items-center font-mono text-fluid-caption font-bold uppercase" aria-label="Navigation principale">
-          <a class={primaryNavLinkClass} href="/#projets" data-primary-nav-link data-nav-section="projets">Projets</a>
-          <a class={primaryNavLinkClass} href="/#musique" data-primary-nav-link data-nav-section="musique">Musique</a>
-          <a class:list={[primaryNavLinkClass, currentPath.startsWith('/cv') && 'is-selected']} href="/cv/" aria-current={currentPath.startsWith('/cv') ? 'page' : undefined} data-primary-nav-link data-nav-section="cv">CV</a>
-          <Button variant="primary" href="/#footer">Contact</Button>
+        <nav class="flex min-w-0 items-center font-mono text-fluid-caption font-bold uppercase" aria-label={isEnglish ? 'Main navigation' : 'Navigation principale'}>
+          <a class={primaryNavLinkClass} href={`${homePath}#${projectsId}`} data-primary-nav-link data-nav-section={projectsId}>{isEnglish ? 'Projects' : 'Projets'}</a>
+          <a class={primaryNavLinkClass} href={`${homePath}#${musicId}`} data-primary-nav-link data-nav-section={musicId}>{isEnglish ? 'Music' : 'Musique'}</a>
+          <a class:list={[primaryNavLinkClass, isCvPath && 'is-selected']} href={cvPath} aria-current={isCvPath ? 'page' : undefined} data-primary-nav-link data-nav-section="cv">{isEnglish ? 'Resume' : 'CV'}</a>
+          <Button variant="primary" href={`${homePath}#footer`}>Contact</Button>
         </nav>
       </div>
       <div class="hidden w-full items-center justify-between gap-2 rounded-2 bg-surface px-3 py-2 font-mono text-fluid-caption font-bold uppercase [--pag-hero-delay:450ms] bp:flex" data-hero-appear>
-        <p>Aujourd'hui</p>
+        <p>{isEnglish ? 'Today' : "Aujourd'hui"}</p>
         <span aria-hidden="true">·</span>
-        <p>Montréal, QC</p>
+        <p>{localizedProfile.location}, QC</p>
         <span aria-hidden="true">·</span>
         <montreal-weather>
           <p aria-live="polite">
             <span class="inline-flex min-h-6 items-center gap-2" aria-busy="true" data-weather>
               <span class="inline-grid min-w-16 place-items-center" data-temperature>
                 <span class="h-4 w-12 animate-pulse rounded-1 bg-border" aria-hidden="true"></span>
-                <span class="sr-only">Température en chargement</span>
+                <span class="sr-only">{isEnglish ? 'Loading temperature' : 'Température en chargement'}</span>
               </span>
               <span aria-hidden="true">·</span>
               <span class="inline-grid size-6 place-items-center" data-weather-icon aria-hidden="true">
                 <span class="size-5 animate-pulse rounded-full bg-border"></span>
               </span>
-              <span class="sr-only" data-weather-label>Météo en chargement.</span>
+              <span class="sr-only" data-weather-label>{isEnglish ? 'Loading weather.' : 'Météo en chargement.'}</span>
               <span class="inline-grid size-6 place-items-center" data-bike aria-hidden="true">
                 <span class="size-5 animate-pulse rounded-full bg-border"></span>
               </span>
@@ -120,7 +132,7 @@ const personSchema = {
       import '../scripts/web-components';
 
       const syncPrimaryNavigation = () => {
-        const currentSection = window.location.pathname.startsWith('/cv')
+        const currentSection = window.location.pathname.startsWith('/cv') || window.location.pathname.startsWith('/en/cv')
           ? 'cv'
           : window.location.hash.slice(1);
 

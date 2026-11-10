@@ -1,0 +1,15 @@
+---
+import CvDocument from '../../../components/CvDocument.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { developmentCvEn } from '../../../data/cv';
+---
+
+<BaseLayout
+  title="Front-end developer resume | Paul-Antoine Gauvreau"
+  description="Resume of Paul-Antoine Gauvreau, a front-end developer in Montreal with more than four years of agency experience using Svelte, Craft CMS, WordPress and Shopify."
+  canonicalPath="/en/cv/"
+  alternatePath="/cv/"
+  locale="en"
+>
+  <CvDocument document={developmentCvEn} locale="en" />
+</BaseLayout>

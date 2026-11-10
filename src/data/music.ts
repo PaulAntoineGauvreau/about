@@ -1,3 +1,5 @@
+import type { Locale } from './locales';
+
 export interface MusicFavorite {
   artist: string;
   title: string;
@@ -72,6 +74,19 @@ const musicFavorites: readonly MusicFavorite[] = [
   },
 ];
 
-export function getMusicFavorites(): readonly MusicFavorite[] {
-  return musicFavorites;
+const englishNotes = [
+  'Baltimore HC',
+  'Rock, yes',
+  'Did you miss the show?',
+  'Always good',
+  'Australian garage',
+  'Zambia, my friend',
+  'The Boss',
+  'Montreal represents',
+  'Favourite ❤️',
+] as const;
+
+export function getMusicFavorites(locale: Locale = 'fr'): readonly MusicFavorite[] {
+  if (locale === 'fr') return musicFavorites;
+  return musicFavorites.map((favorite, index) => ({ ...favorite, note: englishNotes[index] }));
 }

@@ -5,6 +5,7 @@ import chiaImage from '../assets/projects/chia-love.png';
 import pylexImage from '../assets/projects/pylex.png';
 import humanifyImage from '../assets/projects/humanify-360.png';
 import rolloutCyclingImage from '../assets/projects/rollout-cycling.png';
+import type { Locale } from './locales';
 
 export type ProjectCategory = 'application' | 'headless' | 'wordpress' | 'commerce';
 
@@ -114,6 +115,51 @@ export const projects: readonly Project[] = [
   },
 ];
 
-export function getProjects(): readonly Project[] {
-  return projects;
+const englishProjectCopy = [
+  {
+    role: 'Front-end development and integration',
+    summary:
+      'I implemented the designs and developed the front end in Svelte. The interfaces use reusable components powered by Craft CMS through GraphQL.',
+    imageAlt: 'Atelier du corps home page showing a facial treatment and a heading about aesthetic surgery and wellness medicine',
+  },
+  {
+    role: 'Front-end development and integration',
+    summary:
+      'I implemented the front end and configured WordPress and the required plugins. I also developed scroll animations with GSAP and ScrollTrigger.',
+    imageAlt: 'Cégep de Lanaudière home page with the Ici, c’est toi signature over a colourful gradient',
+  },
+  {
+    role: 'WordPress development and integration',
+    summary:
+      'I implemented the front end and configured WordPress and the required plugins. Page transitions are animated with Swup.',
+    imageAlt: 'Humanify home page with a heading about the human future of recruitment and a team meeting',
+  },
+  {
+    role: 'Shopify development and integration',
+    summary:
+      'I developed the front-end interactions and helped set up the Shopify store. I used Liquid to connect these interactions to Shopify content and native features.',
+    imageAlt: 'Chia Love home page showing a person in bed and the slogan The tastiest head start to your day',
+  },
+  {
+    role: 'Front-end development and integration',
+    summary:
+      'I implemented the front end and configured WordPress, WooCommerce and the required plugins. The custom interface works alongside the catalogue and online store features.',
+    imageAlt: 'Pylex catalogue showing outdoor construction products and their prices',
+  },
+  {
+    role: 'UI design, PWA development and integration',
+    summary:
+      'I designed the interface and developed this PWA independently with SvelteKit. A Web Bluetooth connection to the indoor trainer powers workout creation and tracking.',
+    imageAlt: 'Roll Out cycling workout interface with an interval chart and power data',
+  },
+] as const;
+
+export function getProjects(locale: Locale = 'fr'): readonly Project[] {
+  if (locale === 'fr') return projects;
+
+  return projects.map((project, index) => ({
+    ...project,
+    ...englishProjectCopy[index],
+    team: project.team === teams.solo ? { name: 'Solo project aka Paul-Antoine' } : project.team,
+  }));
 }

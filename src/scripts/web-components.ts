@@ -1,5 +1,7 @@
 export {};
 
+const isEnglishDocument = () => document.documentElement.lang.startsWith('en');
+
 class ViewportReveal extends HTMLElement {
   private observer?: IntersectionObserver;
   private resizeObserver?: ResizeObserver;
@@ -156,7 +158,9 @@ class LightweightProjectFilter extends HTMLElement {
           });
 
           if (status) {
-            status.textContent = `${visibleCount} projet${visibleCount > 1 ? 's' : ''} affiché${visibleCount > 1 ? 's' : ''}.`;
+            status.textContent = isEnglishDocument()
+              ? `${visibleCount} project${visibleCount === 1 ? '' : 's'} displayed.`
+              : `${visibleCount} projet${visibleCount > 1 ? 's' : ''} affiché${visibleCount > 1 ? 's' : ''}.`;
           }
         },
         { signal: this.controller?.signal },
@@ -191,13 +195,21 @@ class CopyEmail extends HTMLElement {
         try {
           await navigator.clipboard.writeText(email);
         } catch {
-          if (status) status.textContent = 'La copie automatique est indisponible. Utilisez le lien courriel.';
+          if (status) {
+            status.textContent = isEnglishDocument()
+              ? 'Automatic copying is unavailable. Use the email link.'
+              : 'La copie automatique est indisponible. Utilisez le lien courriel.';
+          }
           return;
         }
 
-        if (status) status.textContent = 'Adresse courriel copiée.';
+        if (status) {
+          status.textContent = isEnglishDocument()
+            ? 'Email address copied.'
+            : 'Adresse courriel copiée.';
+        }
         const originalLabel = button.textContent;
-        button.textContent = 'Copiée ✓';
+        button.textContent = isEnglishDocument() ? 'Copied ✓' : 'Copiée ✓';
         window.setTimeout(() => {
           button.textContent = originalLabel;
           if (status) status.textContent = '';
@@ -287,7 +299,11 @@ class MusicPreview extends HTMLElement {
     }
 
     const status = this.querySelector<HTMLElement>('[data-music-status]');
-    if (status) status.textContent = `Chargement de ${card.textContent?.trim() ?? 'la chanson'}.`;
+    if (status) {
+      status.textContent = isEnglishDocument()
+        ? `Loading ${card.textContent?.trim() ?? 'the song'}.`
+        : `Chargement de ${card.textContent?.trim() ?? 'la chanson'}.`;
+    }
 
     void player.play().catch(() => this.handleError());
   }
@@ -296,28 +312,36 @@ class MusicPreview extends HTMLElement {
     if (!this.activeCard) return;
     this.setCardPlaybackState(this.activeCard, true);
     const status = this.querySelector<HTMLElement>('[data-music-status]');
-    if (status) status.textContent = `Lecture de ${this.activeCard.textContent?.trim() ?? 'la chanson'}.`;
+    if (status) {
+      status.textContent = isEnglishDocument()
+        ? `Playing ${this.activeCard.textContent?.trim() ?? 'the song'}.`
+        : `Lecture de ${this.activeCard.textContent?.trim() ?? 'la chanson'}.`;
+    }
   }
 
   private handlePause() {
     if (!this.activeCard || this.player?.ended) return;
     this.setCardPlaybackState(this.activeCard, false);
     const status = this.querySelector<HTMLElement>('[data-music-status]');
-    if (status) status.textContent = 'Lecture en pause.';
+    if (status) status.textContent = isEnglishDocument() ? 'Playback paused.' : 'Lecture en pause.';
   }
 
   private handleEnded() {
     if (this.activeCard) this.setCardPlaybackState(this.activeCard, false);
     this.activeCard = undefined;
     const status = this.querySelector<HTMLElement>('[data-music-status]');
-    if (status) status.textContent = 'Extrait terminé.';
+    if (status) status.textContent = isEnglishDocument() ? 'Preview ended.' : 'Extrait terminé.';
   }
 
   private handleError() {
     if (this.activeCard) this.setCardPlaybackState(this.activeCard, false);
     this.activeCard = undefined;
     const status = this.querySelector<HTMLElement>('[data-music-status]');
-    if (status) status.textContent = 'Cet extrait audio est temporairement indisponible.';
+    if (status) {
+      status.textContent = isEnglishDocument()
+        ? 'This audio preview is temporarily unavailable.'
+        : 'Cet extrait audio est temporairement indisponible.';
+    }
   }
 
   private setCardPlaybackState(card: HTMLElement, playing: boolean) {
@@ -362,16 +386,16 @@ const weatherCacheKey = 'pag:montreal-weather';
 const weatherCacheMaxAge = 6 * 60 * 60 * 1000;
 const weatherRequestTimeout = 6000;
 
-const getWeatherCondition = (code: number, isDay: boolean) => {
-  if (code === 0) return { icon: isDay ? '☀️' : '🌙', label: 'Ciel dégagé' };
-  if (code <= 2) return { icon: isDay ? '🌤️' : '☁️', label: 'Partiellement nuageux' };
-  if (code === 3) return { icon: '☁️', label: 'Nuageux' };
-  if (code === 45 || code === 48) return { icon: '🌫️', label: 'Brouillard' };
-  if (code >= 51 && code <= 57) return { icon: '🌦️', label: 'Bruine' };
-  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { icon: '🌧️', label: 'Pluie' };
-  if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return { icon: '🌨️', label: 'Neige' };
-  if (code >= 95) return { icon: '⛈️', label: 'Orage' };
-  return { icon: '🌡️', label: 'Conditions météo' };
+const getWeatherCondition = (code: number, isDay: boolean, english: boolean) => {
+  if (code === 0) return { icon: isDay ? '☀️' : '🌙', label: english ? 'Clear sky' : 'Ciel dégagé' };
+  if (code <= 2) return { icon: isDay ? '🌤️' : '☁️', label: english ? 'Partly cloudy' : 'Partiellement nuageux' };
+  if (code === 3) return { icon: '☁️', label: english ? 'Cloudy' : 'Nuageux' };
+  if (code === 45 || code === 48) return { icon: '🌫️', label: english ? 'Fog' : 'Brouillard' };
+  if (code >= 51 && code <= 57) return { icon: '🌦️', label: english ? 'Drizzle' : 'Bruine' };
+  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { icon: '🌧️', label: english ? 'Rain' : 'Pluie' };
+  if ((code >= 71 && code <= 77) || (code >= 85 && code <= 86)) return { icon: '🌨️', label: english ? 'Snow' : 'Neige' };
+  if (code >= 95) return { icon: '⛈️', label: english ? 'Thunderstorm' : 'Orage' };
+  return { icon: '🌡️', label: english ? 'Weather conditions' : 'Conditions météo' };
 };
 
 class MontrealWeather extends HTMLElement {
@@ -414,18 +438,21 @@ class MontrealWeather extends HTMLElement {
     if (!weather || !temperature || !weatherIcon || !weatherLabel || !bike || !bikeLabel) return;
 
     const renderWeather = (value: CachedMontrealWeather, cached = false) => {
+      const english = isEnglishDocument();
       const isSnowing =
         (value.weatherCode >= 71 && value.weatherCode <= 77) ||
         (value.weatherCode >= 85 && value.weatherCode <= 86);
-      const condition = getWeatherCondition(value.weatherCode, value.isDay);
+      const condition = getWeatherCondition(value.weatherCode, value.isDay, english);
 
-      temperature.textContent = `${new Intl.NumberFormat('fr-CA', { maximumFractionDigits: 0 }).format(value.temperature)} °C`;
+      temperature.textContent = `${new Intl.NumberFormat(english ? 'en-CA' : 'fr-CA', { maximumFractionDigits: 0 }).format(value.temperature)} °C`;
       weatherIcon.textContent = condition.icon;
       weatherLabel.textContent = cached
-        ? ` ${condition.label}, dernière donnée enregistrée.`
+        ? ` ${condition.label}, ${english ? 'last saved reading' : 'dernière donnée enregistrée'}.`
         : ` ${condition.label}.`;
       bike.textContent = isSnowing ? '⛷️' : '🚴';
-      bikeLabel.textContent = isSnowing ? ' Ski alpin' : ' Vélo';
+      bikeLabel.textContent = isSnowing
+        ? english ? ' Alpine skiing' : ' Ski alpin'
+        : english ? ' Cycling' : ' Vélo';
       weather.setAttribute('aria-busy', 'false');
     };
 
@@ -450,9 +477,11 @@ class MontrealWeather extends HTMLElement {
 
       temperature.textContent = 'N/D';
       weatherIcon.textContent = '🌡️';
-      weatherLabel.textContent = ' Température indisponible.';
+      weatherLabel.textContent = isEnglishDocument()
+        ? ' Temperature unavailable.'
+        : ' Température indisponible.';
       bike.textContent = '🚴';
-      bikeLabel.textContent = ' Vélo';
+      bikeLabel.textContent = isEnglishDocument() ? ' Cycling' : ' Vélo';
       weather.setAttribute('aria-busy', 'false');
     };
 

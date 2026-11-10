@@ -1,20 +1,24 @@
 ---
 import type { CvVersion } from '../data/cv';
-import { profile } from '../data/profile';
+import type { Locale } from '../data/locales';
+import { profile, profileEn } from '../data/profile';
 
 interface Props {
   document: CvVersion;
+  locale?: Locale;
 }
 
-const { document } = Astro.props;
+const { document, locale = 'fr' } = Astro.props;
+const isEnglish = locale === 'en';
+const localizedProfile = isEnglish ? profileEn : profile;
 const experienceSections = [
-  { title: 'Expérience', id: 'experience-title', items: document.experiences },
+  { title: isEnglish ? 'Experience' : 'Expérience', id: 'experience-title', items: document.experiences },
   ...(document.projects?.length
-    ? [{ title: 'Projets', id: 'projects-title', items: document.projects }]
+    ? [{ title: isEnglish ? 'Projects' : 'Projets', id: 'projects-title', items: document.projects }]
     : []),
   ...(document.complementaryExperiences?.length
     ? [{
-        title: 'Expériences complémentaires',
+        title: isEnglish ? 'Additional experience' : 'Expériences complémentaires',
         id: 'complementary-experience-title',
         items: document.complementaryExperiences,
       }]
@@ -28,19 +32,19 @@ const languagesNumber = String(experienceSections.length + 3).padStart(2, '0');
 <main id="contenu" class="mx-auto w-full max-w-380 px-4 pt-28 pb-20 bp:px-12 bp:pt-44 bp:pb-32" data-cv tabindex="-1">
   <header class="pb-16 bp:pb-32" data-cv-hero>
     <p class="mt-0 mb-8 font-mono text-fluid-overline font-bold uppercase" data-cv-kicker>CV · 2026</p>
-    <h1 class="m-0 font-sans text-fluid-display">{profile.name}</h1>
+    <h1 class="m-0 font-sans text-fluid-display">{localizedProfile.name}</h1>
     <p class="mt-8 mb-0 font-sans text-fluid-lead bp:mt-16" data-cv-role>{document.role}</p>
-    <h2 class="sr-only">Profil</h2>
+    <h2 class="sr-only">{isEnglish ? 'Profile' : 'Profil'}</h2>
     <p class="mt-6 mb-0 max-w-248 font-sans text-fluid-body-large" data-cv-summary>{document.profile}</p>
     <address class="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-sans text-fluid-body font-bold not-italic" data-cv-contact>
-      <span>{profile.location}</span>
-      <a href={`tel:${profile.phoneHref}`}>{profile.phoneDisplay}</a>
-      <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      <a href={profile.website}>pagauvreau.com</a>
+      <span>{localizedProfile.location}</span>
+      <a href={`tel:${localizedProfile.phoneHref}`}>{localizedProfile.phoneDisplay}</a>
+      <a href={`mailto:${localizedProfile.email}`}>{localizedProfile.email}</a>
+      <a href={isEnglish ? `${localizedProfile.website}/en/` : localizedProfile.website}>{isEnglish ? 'pagauvreau.com/en' : 'pagauvreau.com'}</a>
     </address>
     <div class="mt-8 flex flex-wrap gap-3" data-cv-actions>
-      <a class="rounded-2 border border-foreground bg-surface px-4 py-3 font-mono text-fluid-caption font-bold uppercase no-underline" href={document.pdfHref} download>Télécharger le PDF</a>
-      <button class="cursor-pointer rounded-2 border border-foreground bg-foreground px-4 py-3 font-mono text-fluid-caption font-bold uppercase text-surface" type="button" data-print-cv>Imprimer / PDF</button>
+      <a class="rounded-2 border border-foreground bg-surface px-4 py-3 font-mono text-fluid-caption font-bold uppercase no-underline" href={document.pdfHref} download>{isEnglish ? 'Download PDF' : 'Télécharger le PDF'}</a>
+      <button class="cursor-pointer rounded-2 border border-foreground bg-foreground px-4 py-3 font-mono text-fluid-caption font-bold uppercase text-surface" type="button" data-print-cv>{isEnglish ? 'Print / PDF' : 'Imprimer / PDF'}</button>
     </div>
   </header>
 
@@ -72,7 +76,7 @@ const languagesNumber = String(experienceSections.length + 3).padStart(2, '0');
   }
 
   <section class="grid grid-cols-1 gap-8 border-t-2 border-foreground py-12 bp:grid-cols-4 bp:gap-28 bp:py-24" data-cv-section aria-labelledby="education-title">
-    <h2 class="m-0 font-sans text-fluid-title-small bp:col-span-1" id="education-title"><span class="mb-3 block font-mono text-fluid-caption">{educationNumber}</span> Formation</h2>
+    <h2 class="m-0 font-sans text-fluid-title-small bp:col-span-1" id="education-title"><span class="mb-3 block font-mono text-fluid-caption">{educationNumber}</span> {isEnglish ? 'Education' : 'Formation'}</h2>
     <div class="bp:col-span-3">
       {
         document.education.map((item) => (
@@ -89,7 +93,7 @@ const languagesNumber = String(experienceSections.length + 3).padStart(2, '0');
   </section>
 
   <section class="grid grid-cols-1 gap-8 border-t-2 border-foreground py-12 bp:grid-cols-4 bp:gap-28 bp:py-24" data-cv-section aria-labelledby="skills-title">
-    <h2 class="m-0 font-sans text-fluid-title-small bp:col-span-1" id="skills-title"><span class="mb-3 block font-mono text-fluid-caption">{skillsNumber}</span> Compétences</h2>
+    <h2 class="m-0 font-sans text-fluid-title-small bp:col-span-1" id="skills-title"><span class="mb-3 block font-mono text-fluid-caption">{skillsNumber}</span> {isEnglish ? 'Skills' : 'Compétences'}</h2>
     <div class="grid border-t border-l border-foreground/25 bp:col-span-3 bp:grid-cols-2" data-cv-skills>
       {
         document.skills.map((skill, index) => (
@@ -103,11 +107,18 @@ const languagesNumber = String(experienceSections.length + 3).padStart(2, '0');
   </section>
 
   <section class="grid grid-cols-1 gap-8 border-t-2 border-foreground py-12 bp:grid-cols-4 bp:gap-28 bp:py-24" data-cv-section aria-labelledby="languages-title">
-    <h2 class="m-0 font-sans text-fluid-title-small bp:col-span-1" id="languages-title"><span class="mb-3 block font-mono text-fluid-caption">{languagesNumber}</span> Langues</h2>
+    <h2 class="m-0 font-sans text-fluid-title-small bp:col-span-1" id="languages-title"><span class="mb-3 block font-mono text-fluid-caption">{languagesNumber}</span> {isEnglish ? 'Languages' : 'Langues'}</h2>
     <p class="m-0 font-sans text-fluid-body-large bp:col-span-3">{document.languages.join(' · ')}</p>
   </section>
 
-  <p class="mt-16 mb-0 font-sans text-fluid-body font-bold" data-cv-back><a href="/">← Retour au portfolio</a></p>
+  <footer class="mt-16 flex flex-wrap items-center justify-between gap-4 font-sans text-fluid-body font-bold" data-cv-back>
+    <p class="m-0"><a href={isEnglish ? '/en/' : '/'}>← {isEnglish ? 'Back to portfolio' : 'Retour au portfolio'}</a></p>
+    <nav class="flex items-center gap-3 font-mono text-fluid-caption font-bold uppercase" aria-label={isEnglish ? 'Language selection' : 'Choix de langue'}>
+      {isEnglish
+        ? <a href="/cv/">FR</a>
+        : <a href="/en/cv/">EN</a>}
+    </nav>
+  </footer>
 </main>
 
 <script>

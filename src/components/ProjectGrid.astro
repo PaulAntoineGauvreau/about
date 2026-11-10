@@ -1,11 +1,18 @@
 ---
 import { getProjects } from '../data/portfolio';
+import type { Locale } from '../data/locales';
 import Button from './Button.astro';
 import ProjectCard from './ProjectCard.astro';
 
-const projects = getProjects();
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'fr' } = Astro.props;
+const isEnglish = locale === 'en';
+const projects = getProjects(locale);
 const filters = [
-  { value: 'all', label: 'Tous', className: 'order-1' },
+  { value: 'all', label: isEnglish ? 'All' : 'Tous', className: 'order-1' },
   { value: 'application', label: 'Application', className: 'order-2' },
   { value: 'headless', label: 'Headless', className: 'order-3' },
   { value: 'wordpress', label: 'WordPress', className: 'order-4' },
@@ -14,7 +21,7 @@ const filters = [
 ---
 
 <project-filter class="block">
-  <div class="mb-8 hidden flex-nowrap gap-2 overflow-x-auto bp:overflow-visible" aria-label="Filtrer les projets" data-filter-controls>
+  <div class="mb-8 hidden flex-nowrap gap-2 overflow-x-auto bp:overflow-visible" aria-label={isEnglish ? 'Filter projects' : 'Filtrer les projets'} data-filter-controls>
     {
       filters.map((filter, index) => (
         <Button
@@ -31,6 +38,6 @@ const filters = [
   <p class="sr-only" aria-live="polite" data-filter-status></p>
 
   <div class="grid grid-cols-1 gap-y-4 bp:grid-cols-2 bp:gap-x-4 bp:gap-y-4">
-    {projects.map((project) => <ProjectCard project={project} />)}
+    {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
   </div>
 </project-filter>

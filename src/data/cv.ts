@@ -14,7 +14,7 @@ export interface CvEducation {
 }
 
 export interface CvVersion {
-  slug: 'developpement' | 'gestion-vente' | 'ecommerce';
+  slug: 'developpement' | 'gestion-vente' | 'ecommerce' | 'development-en';
   label: string;
   role: string;
   path: string;
@@ -36,6 +36,19 @@ const education = [
   },
   {
     credential: 'Baccalauréat en design de l’environnement',
+    institution: 'Université du Québec à Montréal',
+    period: '2008–2011',
+  },
+] as const;
+
+const educationEn = [
+  {
+    credential: 'AEC in Web Design and Programming',
+    institution: 'Collège de Maisonneuve',
+    period: '2020–2022',
+  },
+  {
+    credential: "Bachelor's degree in Environmental Design",
     institution: 'Université du Québec à Montréal',
     period: '2008–2011',
   },
@@ -210,3 +223,66 @@ export const cvVersions: readonly CvVersion[] = [
 export const developmentCv = cvVersions[0];
 export const managementSalesCv = cvVersions[1];
 export const ecommerceCv = cvVersions[2];
+
+export const developmentCvEn: CvVersion = {
+  slug: 'development-en',
+  label: 'Development',
+  role: 'Front-end developer',
+  path: '/en/cv/',
+  pdfHref: '/cv/paul-antoine-gauvreau-frontend-developer-resume.pdf',
+  profile:
+    'Front-end developer with more than four years of agency experience and a university degree in design. I build websites and interfaces with Svelte, Craft CMS, WordPress and Shopify, from Figma implementation and animation to launch. My background in design and digital communications supports an approach focused on visual quality, user experience and project goals.',
+  experiences: [
+    {
+      title: 'Agency front-end developer',
+      organization:
+        'Atelier Deux Huit Huit (since 2025) · Les Prétentieux (2023–2025) · CHACHA communications (2022–2023)',
+      period: 'Since 2022',
+      bullets: [
+        'Implementation of designs and components in HTML, TypeScript and Svelte with headless Craft CMS and GraphQL. Custom development with WordPress, WooCommerce, Shopify and Liquid.',
+        'Animations with GSAP and ScrollTrigger, page transitions, and collaboration with designers and producers through launch.',
+      ],
+    },
+  ],
+  projects: [
+    {
+      title: 'Personal project · Roll Out',
+      organization: 'PWA designed and developed independently',
+      url: 'https://www.rolloutcycling.cc/',
+      urlLabel: 'rolloutcycling.cc',
+      period: 'Ongoing project',
+      bullets: [
+        'UI design and development with SvelteKit and Web Bluetooth to connect an indoor trainer and track workouts.',
+      ],
+    },
+  ],
+  complementaryExperiences: [
+    {
+      title: 'Store manager',
+      organization: 'Cycles Campus Verdun',
+      period: '2017–2020',
+      bullets: [
+        'Management of a team of 10 to 20 employees and product purchasing, including selection, orders and inventory tracking.',
+        'Brand and communications management, including graphic design, newsletters, digital and print campaigns, content and SEO.',
+        'Website design and development, from information architecture to launch, supporting sales and the customer experience.',
+      ],
+    },
+    {
+      title: 'Independent designer',
+      organization: 'Spatial design projects',
+      period: 'Since 2011',
+      bullets: [
+        'Design of commercial spaces, trade-show booths and residential projects, from needs analysis to delivery.',
+        'Management of client relationships, concepts, suppliers and schedules throughout each project.',
+      ],
+    },
+  ],
+  skills: [
+    'HTML, CSS, JavaScript, TypeScript, Svelte, SvelteKit, Astro',
+    'Craft CMS, GraphQL, WordPress, WooCommerce, Shopify, Liquid',
+    'GSAP, ScrollTrigger, Swup, SCSS, Tailwind CSS',
+    'Figma, Adobe Creative Suite, Git, GitHub, Vite',
+  ],
+  education: educationEn,
+  languages: ['French — Native language', 'English — Working proficiency'],
+};

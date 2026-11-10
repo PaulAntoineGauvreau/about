@@ -1,13 +1,22 @@
 ---
-import { stackGroups } from '../../data/profile';
+import type { Locale } from '../../data/locales';
+import { stackGroups, stackGroupsEn } from '../../data/profile';
 import SectionHeading from '../SectionHeading.astro';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'fr' } = Astro.props;
+const isEnglish = locale === 'en';
+const groups = isEnglish ? stackGroupsEn : stackGroups;
 ---
 
 <section class="bg-surface px-gutter py-section" aria-labelledby="stack-title">
-  <SectionHeading eyebrow="Stack" title="Ce portfolio est fait avec Astro." id="stack-title" centered />
+  <SectionHeading eyebrow="Stack" title={isEnglish ? 'This portfolio is built with Astro.' : 'Ce portfolio est fait avec Astro.'} id="stack-title" centered />
   <div class="grid grid-cols-1 border-t border-l border-border bp:grid-cols-4">
     {
-      stackGroups.map((group, index) => (
+      groups.map((group, index) => (
         <article class="bp:min-h-static-card min-h-none border-r border-b border-border p-5 bp:p-8">
           <h3 class="mt-0 bp:mb-12 mb-4 font-mono text-fluid-caption font-bold uppercase">{group.title}</h3>
           <clip-line-reveal

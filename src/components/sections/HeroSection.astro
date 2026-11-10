@@ -1,6 +1,16 @@
 ---
-import { profile } from '../../data/profile';
+import type { Locale } from '../../data/locales';
+import { profile, profileEn } from '../../data/profile';
 import Button from '../Button.astro';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'fr' } = Astro.props;
+const isEnglish = locale === 'en';
+const content = isEnglish ? profileEn : profile;
+const projectsId = isEnglish ? 'projects' : 'projets';
 ---
 
 <section class="flex min-h-svh flex-col overflow-hidden bg-foreground px-gutter pt-[calc(var(--pag-layout-header-height)+var(--pag-dimension-12))] pb-8 text-surface" aria-labelledby="hero-title">
@@ -13,22 +23,22 @@ import Button from '../Button.astro';
     <div class="mt-12 flex w-full max-w-heading-wide items-start gap-2 font-sans text-fluid-lead [--pag-hero-delay:680ms]" data-hero-copy data-hero-appear>
       <span aria-hidden="true">👋</span>
       <div class="min-w-0">
-        <p>Bonjour, je suis développeur front-end.</p>
+        <p>{isEnglish ? 'Hello, I am a front-end developer.' : 'Bonjour, je suis développeur front-end.'}</p>
         <p class="flex flex-wrap items-baseline">
-          <span>Passionné par&nbsp;</span>
+          <span>{isEnglish ? 'Passionate about ' : 'Passionné par '}</span>
           <span class="inline-block h-[var(--pag-roulette-line-height)] overflow-hidden align-bottom" aria-hidden="true">
             <span class="flex animate-roulette flex-col text-accent motion-reduce:animate-none [&>span]:h-[var(--pag-roulette-line-height)] [&>span]:flex-none [&>span]:whitespace-nowrap [&>span]:leading-[var(--pag-roulette-line-height)] [&>span:not(:first-child)]:motion-reduce:hidden">
-              {profile.passions.map((passion) => <span>{passion}.</span>)}
-              <span>{profile.passions[0]}.</span>
+              {content.passions.map((passion) => <span>{passion}.</span>)}
+              <span>{content.passions[0]}.</span>
             </span>
           </span>
-          <span class="sr-only">le web, le design, la musique et le cyclisme.</span>
+          <span class="sr-only">{isEnglish ? 'the web, design, music and cycling.' : 'le web, le design, la musique et le cyclisme.'}</span>
         </p>
       </div>
     </div>
   </div>
 
-  <Button variant="icon" href="#projets" class="group/action flex-none self-start bp:self-end">
-    Voir les projets <span class="grid size-8 place-items-center rounded-full border border-current transition-transform duration-medium ease-standard group-hover/action:translate-y-1" aria-hidden="true">↓</span>
+  <Button variant="icon" href={`#${projectsId}`} class="group/action flex-none self-start bp:self-end">
+    {isEnglish ? 'View projects' : 'Voir les projets'} <span class="grid size-8 place-items-center rounded-full border border-current transition-transform duration-medium ease-standard group-hover/action:translate-y-1" aria-hidden="true">↓</span>
   </Button>
 </section>

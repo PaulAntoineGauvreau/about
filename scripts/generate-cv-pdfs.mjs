@@ -23,6 +23,12 @@ const documents = [
     screenScreenshot: '/tmp/paul-antoine-gauvreau-cv-ecommerce-screen.png',
     screenshot: '/tmp/paul-antoine-gauvreau-cv-ecommerce.png',
   },
+  {
+    route: '/en/cv/',
+    filename: 'paul-antoine-gauvreau-frontend-developer-resume.pdf',
+    screenScreenshot: '/tmp/paul-antoine-gauvreau-frontend-developer-resume-screen.png',
+    screenshot: '/tmp/paul-antoine-gauvreau-frontend-developer-resume.png',
+  },
 ];
 
 await mkdir(outputDirectory, { recursive: true });

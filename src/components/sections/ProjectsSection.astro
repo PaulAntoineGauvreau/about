@@ -1,9 +1,18 @@
 ---
 import ProjectGrid from '../ProjectGrid.astro';
 import SectionHeading from '../SectionHeading.astro';
+import type { Locale } from '../../data/locales';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'fr' } = Astro.props;
+const isEnglish = locale === 'en';
+const sectionId = isEnglish ? 'projects' : 'projets';
 ---
 
-<section id="projets" class="bg-background px-gutter py-20 bp:py-32" aria-labelledby="projects-title">
-  <SectionHeading eyebrow="Travaux sélectionnés" title="Quelques projets auxquels j’ai contribué" id="projects-title" />
-  <ProjectGrid />
+<section id={sectionId} class="bg-background px-gutter py-20 bp:py-32" aria-labelledby="projects-title">
+  <SectionHeading eyebrow={isEnglish ? 'Selected work' : 'Travaux sélectionnés'} title={isEnglish ? 'A few projects I helped build' : 'Quelques projets auxquels j’ai contribué'} id="projects-title" />
+  <ProjectGrid locale={locale} />
 </section>

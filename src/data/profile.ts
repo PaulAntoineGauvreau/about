@@ -119,3 +119,72 @@ export const education = [
     period: '2008–2011',
   },
 ] as const;
+
+export const profileEn = {
+  ...profile,
+  role: 'Front-end developer',
+  location: 'Montreal',
+  introduction:
+    'Hello, I am a front-end developer based in Montreal. I am passionate about the web, design, music and cycling. I studied web development at Collège de Maisonneuve and design at UQAM. When I am not at my computer, I am usually on a bike!',
+  passions: ['the web', 'design', 'music', 'cycling'],
+} as const;
+
+export const workPrinciplesEn = [
+  {
+    number: '01',
+    title: 'Getting started',
+    text: 'Review, break down and understand the project, then prepare the right technology stack.',
+  },
+  {
+    number: '02',
+    title: 'Teamwork',
+    text: 'Work directly with designers, producers and project managers, from kickoff to launch.',
+  },
+  {
+    number: '03',
+    title: 'Digging in',
+    text: 'Build with close attention to rhythm, details, interface states and maintainability. Work efficiently, reusing and improving what can support this project and future ones.',
+  },
+  {
+    number: '04',
+    title: 'Validate',
+    text: 'Make sure the result matches the design goals, then check responsive behaviour, keyboard navigation, browsers and performance. Turn the pass into a goal. 🏒',
+  },
+] as const;
+
+export const stackGroupsEn = [
+  {
+    title: 'Front-end',
+    items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Svelte', 'Astro'],
+  },
+  {
+    title: 'Styles',
+    items: ['SCSS', 'BEM', 'ITCSS', 'Tailwind CSS', 'PostCSS', 'GSAP'],
+  },
+  {
+    title: 'Content & commerce',
+    items: ['Craft CMS', 'GraphQL', 'WordPress', 'Shopify', 'Liquid', 'WooCommerce'],
+  },
+  {
+    title: 'Design & delivery',
+    items: ['Figma', 'Adobe Creative Suite', 'Git', 'GitHub', 'Vite'],
+  },
+] as const;
+
+export const careerEn = [
+  {
+    period: 'Since 2022',
+    title: 'Agency front-end developer',
+    detail: 'Atelier Deux Huit Huit · Les Prétentieux · CHACHA communications',
+  },
+  {
+    period: '2017–2020',
+    title: 'Store manager',
+    detail: 'Cycles Campus Verdun · operations, team, visual identity, website and retail spaces',
+  },
+  {
+    period: 'Since 2011',
+    title: 'Independent designer',
+    detail: 'Commercial spaces, furniture and event projects',
+  },
+] as const;

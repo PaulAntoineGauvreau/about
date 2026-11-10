@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CareerSection from '../../components/sections/CareerSection.astro';
+import ContactSection from '../../components/sections/ContactSection.astro';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import MethodSection from '../../components/sections/MethodSection.astro';
+import MusicSection from '../../components/sections/MusicSection.astro';
+import ProjectsSection from '../../components/sections/ProjectsSection.astro';
+import StackSection from '../../components/sections/StackSection.astro';
+---
+
+<BaseLayout
+  title="Paul-Antoine Gauvreau | Front-end developer in Montreal"
+  description="Portfolio of Paul-Antoine Gauvreau, a front-end developer in Montreal working with Craft CMS, Svelte, WordPress, Shopify and web integration."
+  canonicalPath="/en/"
+  alternatePath="/"
+  locale="en"
+>
+  <main id="contenu" tabindex="-1">
+    <div class="relative z-10">
+      <HeroSection locale="en" />
+      <ProjectsSection locale="en" />
+      <MethodSection locale="en" />
+      <StackSection locale="en" />
+      <CareerSection locale="en" />
+      <MusicSection locale="en" />
+    </div>
+    <ContactSection locale="en" />
+  </main>
+</BaseLayout>

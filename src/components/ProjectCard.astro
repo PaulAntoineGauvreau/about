@@ -1,12 +1,15 @@
 ---
 import { Picture } from 'astro:assets';
+import type { Locale } from '../data/locales';
 import type { Project } from '../data/portfolio';
 
 interface Props {
   project: Project;
+  locale?: Locale;
 }
 
-const { project } = Astro.props;
+const { project, locale = 'fr' } = Astro.props;
+const isEnglish = locale === 'en';
 ---
 
 <article
@@ -37,7 +40,7 @@ const { project } = Astro.props;
           <span class="_project-role-line">{project.role}</span>
         </div>
       </div>
-      <span class="sr-only">Visiter le site dans un nouvel onglet.</span>
+      <span class="sr-only">{isEnglish ? 'Visit the website in a new tab.' : 'Visiter le site dans un nouvel onglet.'}</span>
     </div>
   </a>
   <p class="font-mono text-fluid-caption font-bold uppercase">
@@ -52,7 +55,7 @@ const { project } = Astro.props;
     }
   </p>
   <p class="mt-0 mb-4 max-w-[60ch] font-sans text-fluid-body-small">{project.summary}</p>
-  <ul class="flex list-none flex-wrap items-baseline gap-y-1" aria-label={`Technologies utilisées pour ${project.name}`}>
+  <ul class="flex list-none flex-wrap items-baseline gap-y-1" aria-label={isEnglish ? `Technologies used for ${project.name}` : `Technologies utilisées pour ${project.name}`}>
     {
       project.stack.map((item, index) => (
         <li class="inline-flex items-baseline font-mono text-fluid-caption font-bold uppercase">
