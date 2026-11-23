@@ -24,13 +24,18 @@ const documents = [
     screenshot: '/tmp/paul-antoine-gauvreau-cv-ecommerce.png',
   },
   {
+    route: '/cv/supramega/',
+    filename: 'paul-antoine-gauvreau-cv-charge-projets-numeriques.pdf',
+    screenScreenshot: '/tmp/paul-antoine-gauvreau-cv-charge-projets-numeriques-screen.png',
+    screenshot: '/tmp/paul-antoine-gauvreau-cv-charge-projets-numeriques.png',
+  },
+  {
     route: '/en/cv/',
     filename: 'paul-antoine-gauvreau-frontend-developer-resume.pdf',
     screenScreenshot: '/tmp/paul-antoine-gauvreau-frontend-developer-resume-screen.png',
     screenshot: '/tmp/paul-antoine-gauvreau-frontend-developer-resume.png',
   },
 ];
-
 await mkdir(outputDirectory, { recursive: true });
 
 const systemChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';

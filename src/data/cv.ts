@@ -14,7 +14,7 @@ export interface CvEducation {
 }
 
 export interface CvVersion {
-  slug: 'developpement' | 'gestion-vente' | 'ecommerce' | 'development-en';
+  slug: 'developpement' | 'gestion-vente' | 'ecommerce' | 'supramega' | 'development-en';
   label: string;
   role: string;
   path: string;
@@ -58,11 +58,11 @@ export const cvVersions: readonly CvVersion[] = [
   {
     slug: 'developpement',
     label: 'Développement',
-    role: 'Développeur front-end',
+    role: 'Développeur web · WordPress et front-end',
     path: '/cv/',
     pdfHref: '/cv/paul-antoine-gauvreau-cv-developpeur.pdf',
     profile:
-      'Développeur front-end avec plus de quatre ans d’expérience en agence et une formation universitaire en design. Je réalise des sites et des interfaces avec Svelte, Craft CMS, WordPress et Shopify, de l’intégration de maquettes Figma aux animations et à la mise en ligne. Mon parcours en design et en communication numérique nourrit une approche attentive à la qualité visuelle, à l’expérience utilisateur et aux objectifs du projet.',
+      'Développeur web avec plus de quatre ans d’expérience en agence et une formation universitaire en design. Je réalise des sites sur mesure avec WordPress, PHP, WooCommerce, Svelte et Craft CMS, de l’intégration de maquettes Figma à la mise en ligne. Mon parcours en UI/UX, en communication numérique et en gestion nourrit une approche attentive à la qualité, aux besoins du client et aux objectifs du projet.',
     experiences: [
       {
         title: 'Développeur front-end en agence',
@@ -94,23 +94,24 @@ export const cvVersions: readonly CvVersion[] = [
         period: '2017–2020',
         bullets: [
           'Gestion d’une équipe de 10 à 20 employés et des achats de produits : sélection, commandes et suivi des stocks.',
+          'Dès 2017, conception UI et développement front-end du site transactionnel, de l’arborescence à la mise en ligne, en soutien aux ventes et à l’expérience client.',
           'Pilotage de l’image de marque et des communications : design graphique, infolettres, campagnes numériques et imprimées, contenu et SEO.',
-          'Conception et développement du site web, de l’arborescence à la mise en ligne, en soutien aux ventes et à l’expérience client.',
         ],
       },
       {
         title: 'Designer indépendant',
-        organization: 'Mandats en design d’espace',
+        organization: 'Mandats en design, UI/UX et développement',
         period: 'Depuis 2011',
         bullets: [
-          'Conception d’espaces commerciaux, de kiosques d’exposition et de projets résidentiels, de l’analyse des besoins à la livraison.',
+          'Conception d’espaces commerciaux, de projets imprimés et d’interfaces UI/UX; développement de sites, de l’analyse des besoins à la livraison.',
+          'Premier site transactionnel conçu et intégré en 2014 : direction artistique, UI et développement front-end.',
           'Gestion de la relation client, des concepts, des fournisseurs et des échéanciers tout au long du mandat.',
         ],
       },
     ],
     skills: [
       'HTML, CSS, JavaScript, TypeScript, Svelte, SvelteKit, Astro',
-      'Craft CMS, GraphQL, WordPress, WooCommerce, Shopify, Liquid',
+      'Craft CMS, GraphQL, WordPress, PHP, WooCommerce, Shopify, Liquid',
       'GSAP, ScrollTrigger, Swup, SCSS, Tailwind CSS',
       'Figma, Adobe Creative Suite, Git, GitHub, Vite',
     ],
@@ -132,7 +133,7 @@ export const cvVersions: readonly CvVersion[] = [
         period: '2017–2020',
         bullets: [
           'Direction des opérations quotidiennes, supervision d’une équipe de 10 à 20 employés et gestion des achats de produits, des commandes et des stocks.',
-          'Développement de l’expérience de marque par la conception du site web, de l’identité visuelle et des espaces commerciaux.',
+          'Dès 2017, conception UI et développement front-end du site transactionnel; création de l’identité visuelle, des infolettres, des imprimés et des espaces commerciaux.',
         ],
       },
       {
@@ -157,7 +158,7 @@ export const cvVersions: readonly CvVersion[] = [
         title: 'Designer indépendant',
         period: 'Depuis 2011',
         bullets: [
-          'Gestion de mandats de kiosques de salon, de mobilier et d’espaces commerciaux, du concept à la livraison.',
+          'Gestion de mandats en design d’espace et imprimé, UI/UX et développement; premier site transactionnel conçu et intégré en 2014.',
         ],
       },
     ],
@@ -187,7 +188,7 @@ export const cvVersions: readonly CvVersion[] = [
           'Direction des opérations quotidiennes et supervision d’une équipe de 10 à 20 employés.',
           'Gestion des achats, des commandes et des stocks dans Acomba (ERP), relié au site transactionnel par Workstand.',
           'Participation aux campagnes Google Ads et Facebook Ads, au suivi des ventes en ligne et des sources de trafic, au SEO et aux infolettres.',
-          'Conception du site web, de l’identité visuelle et des espaces commerciaux en soutien aux ventes et à l’expérience client.',
+          'Dès 2017, conception UI et développement front-end du site transactionnel; création de l’identité visuelle, des imprimés et des espaces commerciaux.',
         ],
       },
       {
@@ -202,10 +203,10 @@ export const cvVersions: readonly CvVersion[] = [
       },
       {
         title: 'Designer indépendant',
-        organization: 'Mandats en design d’espace',
+        organization: 'Mandats en design, UI/UX et développement',
         period: 'Depuis 2011',
         bullets: [
-          'Gestion de projets commerciaux et résidentiels, de l’analyse des besoins à la livraison, en collaboration avec clients et fournisseurs.',
+          'Gestion de projets d’espace et imprimés, d’UI/UX et de développement; premier site transactionnel conçu et intégré en 2014.',
         ],
       },
     ],
@@ -218,11 +219,63 @@ export const cvVersions: readonly CvVersion[] = [
     education,
     languages: ['Français — langue maternelle', 'Anglais — fonctionnel'],
   },
+  {
+    slug: 'supramega',
+    label: 'Projets numériques',
+    role: 'Chargé de projets numériques',
+    path: '/cv/supramega/',
+    pdfHref: '/cv/paul-antoine-gauvreau-cv-charge-projets-numeriques.pdf',
+    profile:
+      'Professionnel du numérique avec plus de quatre ans d’expérience en agence, une formation en développement web et un baccalauréat en design. J’allie compréhension technique, sens du client et rigueur de production pour faire avancer des projets web, coordonner les intervenants, valider les livrables et soutenir les mises en ligne.',
+    experiences: [
+      {
+        title: 'Développeur front-end en agence',
+        organization:
+          'Atelier Deux Huit Huit (depuis 2025) · Les Prétentieux (2023–2025) · CHACHA communications (2022–2023)',
+        period: 'Depuis 2022',
+        bullets: [
+          'Collaboration quotidienne avec producteurs, designers et développeurs pour clarifier les besoins, organiser le travail et livrer plusieurs projets web en parallèle, avec Slack et Notion chez Atelier Deux Huit Huit.',
+          'Intégration de maquettes Figma, de contenus et de composants avec Craft CMS, WordPress, WooCommerce et Shopify; accompagnement des projets jusqu’à la mise en ligne.',
+          'QA des interfaces, formulaires et parcours transactionnels; documentation des problèmes, coordination des correctifs et validation de la qualité des livrables.',
+        ],
+      },
+      {
+        title: 'Directeur de magasin',
+        organization: 'Cycles Campus Verdun',
+        period: '2017–2020',
+        bullets: [
+          'Direction des opérations quotidiennes, organisation des priorités et supervision d’une équipe de 10 à 20 employés.',
+          'Gestion des achats, commandes et stocks; coordination avec les fournisseurs et suivi du site transactionnel relié à l’ERP Acomba.',
+          'Dès 2017, conception UI et développement front-end du site transactionnel; pilotage du contenu, des infolettres, des campagnes numériques et imprimées, de l’identité visuelle et du SEO.',
+        ],
+      },
+      {
+        title: 'Designer indépendant',
+        organization: 'Mandats en design, UI/UX et développement',
+        period: 'Depuis 2011',
+        bullets: [
+          'Gestion de mandats d’espace et imprimés, d’UI/UX et de développement; premier site transactionnel conçu et intégré en 2014.',
+        ],
+      },
+    ],
+    skills: [
+      'Gestion de projets web : planification, suivi de production, coordination et mise en ligne',
+      'Assurance qualité : tests d’interfaces, formulaires, parcours et suivi des correctifs',
+      'Web et contenu : WordPress, Shopify, Craft CMS, HTML, CSS, JavaScript, infolettres et SEO',
+      'Collaboration : Slack depuis cinq ans, intégrations Git–Slack, Notion, Figma et Git',
+    ],
+    education,
+    languages: [
+      'Français — langue maternelle',
+      'Anglais — utilisé en contexte professionnel',
+    ],
+  },
 ] as const;
 
 export const developmentCv = cvVersions[0];
 export const managementSalesCv = cvVersions[1];
 export const ecommerceCv = cvVersions[2];
+export const supramegaCv = cvVersions[3];
 
 export const developmentCvEn: CvVersion = {
   slug: 'development-en',
@@ -263,23 +316,24 @@ export const developmentCvEn: CvVersion = {
       period: '2017–2020',
       bullets: [
         'Management of a team of 10 to 20 employees and product purchasing, including selection, orders and inventory tracking.',
+        'Starting in 2017, UI design and front-end development of the transactional website, from information architecture through launch, supporting sales and the customer experience.',
         'Brand and communications management, including graphic design, newsletters, digital and print campaigns, content and SEO.',
-        'Website design and development, from information architecture to launch, supporting sales and the customer experience.',
       ],
     },
     {
       title: 'Independent designer',
-      organization: 'Spatial design projects',
+      organization: 'Design, UI/UX and development projects',
       period: 'Since 2011',
       bullets: [
-        'Design of commercial spaces, trade-show booths and residential projects, from needs analysis to delivery.',
+        'Design of commercial spaces, print projects and UI/UX interfaces; website development from needs analysis through delivery.',
+        'First transactional website designed and implemented in 2014, including art direction, UI and front-end development.',
         'Management of client relationships, concepts, suppliers and schedules throughout each project.',
       ],
     },
   ],
   skills: [
     'HTML, CSS, JavaScript, TypeScript, Svelte, SvelteKit, Astro',
-    'Craft CMS, GraphQL, WordPress, WooCommerce, Shopify, Liquid',
+    'Craft CMS, GraphQL, WordPress, PHP, WooCommerce, Shopify, Liquid',
     'GSAP, ScrollTrigger, Swup, SCSS, Tailwind CSS',
     'Figma, Adobe Creative Suite, Git, GitHub, Vite',
   ],

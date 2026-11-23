@@ -196,4 +196,23 @@
   [data-cv-skills] article h3 { margin-bottom: 0.02in; }
   [data-cv-skills] p { font-size: 7pt; }
   [data-cv-section] > p { font-size: 7.5pt; }
+
+  [data-cv-slug="supramega"] { font-size: 8.4pt; line-height: 1.2; }
+  [data-cv-slug="supramega"] p { line-height: 1.2; }
+  [data-cv-slug="supramega"] h1 { font-size: 28pt; }
+  [data-cv-slug="supramega"] [data-cv-hero] { padding-bottom: 0.16in; }
+  [data-cv-slug="supramega"] [data-cv-summary] { font-size: 8.4pt; }
+  [data-cv-slug="supramega"] [data-cv-contact] { font-size: 7.8pt; }
+  [data-cv-slug="supramega"] [data-cv-section] { padding: 0.19in 0; }
+  [data-cv-slug="supramega"] [data-cv-entry] {
+    gap: 0.09in;
+    padding-bottom: 0.06in;
+    margin-bottom: 0.06in;
+  }
+  [data-cv-slug="supramega"] [data-cv-entry] h3 { font-size: 9.6pt; }
+  [data-cv-slug="supramega"] [data-cv-entry] p { font-size: 7.7pt; }
+  [data-cv-slug="supramega"] [data-cv-description] { margin-top: 0.045in; }
+  [data-cv-slug="supramega"] [data-cv-skills] article { padding: 0.07in; }
+  [data-cv-slug="supramega"] [data-cv-skills] p,
+  [data-cv-slug="supramega"] [data-cv-section] > p { font-size: 7.8pt; }
 }

@@ -1,0 +1,13 @@
+---
+import CvDocument from '../../../components/CvDocument.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { supramegaCv } from '../../../data/cv';
+---
+
+<BaseLayout
+  title="CV chargé de projets numériques | Paul-Antoine Gauvreau"
+  description="CV de Paul-Antoine Gauvreau pour le poste de chargé de projets numériques chez supramega."
+  canonicalPath="/cv/supramega/"
+>
+  <CvDocument document={supramegaCv} />
+</BaseLayout>

@@ -6,3 +6,7 @@ test-results/
 playwright-report/
 blob-report/
 *.log
+
+# Documents de candidature conservés localement seulement
+candidature-*
+public/cv/*-yapla.pdf

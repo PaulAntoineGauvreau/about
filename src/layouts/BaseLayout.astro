@@ -3,6 +3,7 @@ import Button from '../components/Button.astro';
 import PagLogo from '../components/PagLogo.astro';
 import type { Locale } from '../data/locales';
 import { profile, profileEn } from '../data/profile';
+import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 
 interface Props {
@@ -129,7 +130,19 @@ const personSchema = {
     </header>
     <slot />
     <script>
+      import Lenis from 'lenis';
       import '../scripts/web-components';
+
+      const lenis = new Lenis({
+        anchors: true,
+        autoRaf: true,
+        respectReducedMotion: true,
+        smoothWheel: true,
+        stopInertiaOnNavigate: true,
+        syncTouch: false,
+      });
+
+      window.addEventListener('pagehide', () => lenis.destroy(), { once: true });
 
       const syncPrimaryNavigation = () => {
         const currentSection = window.location.pathname.startsWith('/cv') || window.location.pathname.startsWith('/en/cv')
