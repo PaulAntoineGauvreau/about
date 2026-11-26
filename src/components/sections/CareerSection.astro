@@ -29,5 +29,10 @@ const items = isEnglish ? careerEn : career;
       }
     </ol>
   </clip-line-reveal>
-  <a class="group/career inline-flex items-center gap-3 font-sans text-fluid-body font-bold underline-offset-4" href={isEnglish ? '/en/cv/' : '/cv/'}>{isEnglish ? 'View full resume' : 'Voir le CV complet'} <span class="transition-transform duration-medium ease-standard group-hover/career:translate-x-1" aria-hidden="true">→</span></a>
+  <a
+    class="group/career inline-flex items-center gap-3 font-sans text-fluid-body font-bold underline-offset-4"
+    href={isEnglish ? '/en/cv/' : '/cv/'}
+    data-analytics-event="select_cv"
+    data-analytics-target="cv"
+  >{isEnglish ? 'View full resume' : 'Voir le CV complet'} <span class="transition-transform duration-medium ease-standard group-hover/career:translate-x-1" aria-hidden="true">→</span></a>
 </section>

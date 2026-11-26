@@ -1,0 +1,33 @@
+<script>
+  const allowedEvents = new Set([
+    "select_project",
+    "select_cv",
+    "contact_click"
+  ]);
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const link = event.target.closest<HTMLAnchorElement>(
+      "a[data-analytics-event]"
+    );
+
+    if (!link) return;
+
+    const eventName = link.dataset.analyticsEvent;
+    const target = link.dataset.analyticsTarget;
+
+    if (!eventName || !allowedEvents.has(eventName) || !target) return;
+
+    const analyticsWindow = window as Window & {
+      dataLayer?: Record<string, unknown>[];
+    };
+
+    analyticsWindow.dataLayer ??= [];
+
+    analyticsWindow.dataLayer.push({
+      event: eventName,
+      interaction_target: target
+    });
+  });
+</script>

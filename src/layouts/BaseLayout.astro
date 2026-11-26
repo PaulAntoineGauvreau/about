@@ -1,6 +1,7 @@
 ---
 import Button from '../components/Button.astro';
 import PagLogo from '../components/PagLogo.astro';
+import PortfolioTracking from '../components/PortfolioTracking.astro';
 import type { Locale } from '../data/locales';
 import { profile, profileEn } from '../data/profile';
 import 'lenis/dist/lenis.css';
@@ -106,7 +107,7 @@ const personSchema = {
         <nav class="flex min-w-0 items-center font-mono text-fluid-caption font-bold uppercase" aria-label={isEnglish ? 'Main navigation' : 'Navigation principale'}>
           <a class={primaryNavLinkClass} href={`${homePath}#${projectsId}`} data-primary-nav-link data-nav-section={projectsId}>{isEnglish ? 'Projects' : 'Projets'}</a>
           <a class={primaryNavLinkClass} href={`${homePath}#${musicId}`} data-primary-nav-link data-nav-section={musicId}>{isEnglish ? 'Music' : 'Musique'}</a>
-          <a class:list={[primaryNavLinkClass, isCvPath && 'is-selected']} href={cvPath} aria-current={isCvPath ? 'page' : undefined} data-primary-nav-link data-nav-section="cv">{isEnglish ? 'Resume' : 'CV'}</a>
+          <a class:list={[primaryNavLinkClass, isCvPath && 'is-selected']} href={cvPath} aria-current={isCvPath ? 'page' : undefined} data-primary-nav-link data-nav-section="cv" data-analytics-event="select_cv" data-analytics-target="cv">{isEnglish ? 'Resume' : 'CV'}</a>
           <Button variant="primary" href={`${homePath}#footer`}>Contact</Button>
         </nav>
       </div>
@@ -172,5 +173,6 @@ const personSchema = {
       syncPrimaryNavigation();
       window.addEventListener('hashchange', syncPrimaryNavigation);
     </script>
+    <PortfolioTracking />
   </body>
 </html>

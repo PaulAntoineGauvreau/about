@@ -10,6 +10,12 @@ interface Props {
 
 const { project, locale = 'fr' } = Astro.props;
 const isEnglish = locale === 'en';
+const analyticsTarget = project.name
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/(^-|-$)/g, '');
 ---
 
 <article
@@ -17,7 +23,14 @@ const isEnglish = locale === 'en';
   data-project-card
   data-category={project.category}
 >
-  <a class="block min-h-11 rounded-2 no-underline" href={project.url} target="_blank" rel="noopener noreferrer">
+  <a
+    class="block min-h-11 rounded-2 no-underline"
+    href={project.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-analytics-event="select_project"
+    data-analytics-target={analyticsTarget}
+  >
     <div class="_clip-project-image relative h-project-image">
       <Picture
         src={project.image}
