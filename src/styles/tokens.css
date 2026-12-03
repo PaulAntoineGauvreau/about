@@ -1,9 +1,9 @@
 @layer base {
   :root {
     --pag-color-ink: #1d1d1b;
-    --pag-color-paper: #f1eee6;
+    --pag-color-paper: #f3f3f2;
     --pag-color-surface: #fffdf8;
-    --pag-color-orange: #ff5a3d;
+    --pag-color-orange: #FFD700;
     --pag-color-blue: #c9d7ff;
     --pag-color-white: #ffffff;
 
